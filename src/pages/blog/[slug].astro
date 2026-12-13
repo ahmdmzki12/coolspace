@@ -24,6 +24,13 @@ const waHref = buildWhatsAppUrl(
   `Halo Coolspace, saya baru membaca artikel "${post.title}" dan ingin konsultasi / booking servis AC.`
 );
 const smSrc = post.coverImage.replace(".webp", "-sm.webp");
+const OG_BLOG_IMAGES: Record<string, string> = {
+  "/images/service-cleaning.webp": "/images/og-cleaning.jpg",
+  "/images/service-maintenance.webp": "/images/og-maintenance.jpg",
+  "/images/service-refrigerant.webp": "/images/og-refrigerant.jpg",
+  "/images/service-repair.webp": "/images/og-repair.jpg",
+};
+const ogImagePath = OG_BLOG_IMAGES[post.coverImage] || "/images/og-coolspace.jpg";
 
 const publishedIso = `${post.publishedAt}T08:00:00+07:00`;
 
@@ -32,7 +39,7 @@ const articleJsonLd = {
   "@type": "Article",
   headline: post.title,
   description: post.metaDescription,
-  image: [`${SITE_URL}${post.coverImage}`],
+  image: [`${SITE_URL}${ogImagePath}`, `${SITE_URL}${post.coverImage}`],
   datePublished: publishedIso,
   dateModified: publishedIso,
   inLanguage: "id-ID",
@@ -80,7 +87,7 @@ const breadcrumbJsonLd = {
   canonicalPath={`/blog/${post.slug}/`}
   ogTitle={post.metaTitle}
   ogType="article"
-  ogImage={`${SITE_URL}${post.coverImage}`}
+  ogImage={`${SITE_URL}${ogImagePath}`}
   ogImageAlt={post.coverAlt}
   publishedTime={publishedIso}
   modifiedTime={publishedIso}
