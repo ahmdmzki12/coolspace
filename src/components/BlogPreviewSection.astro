@@ -1,0 +1,90 @@
+---
+import Icon from "@/components/Icon.astro";
+import { BLOG_POSTS } from "@/data/blog";
+---
+
+<section
+  id="blog"
+  class="relative py-20 sm:py-24 bg-gradient-to-b from-[#D4E6FF] via-[#E4EFFF] to-[#DCEBFF] overflow-hidden"
+>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute top-0 right-[8%] w-[440px] h-[440px] bg-[radial-gradient(circle,rgba(78,151,248,0.24)_0%,transparent_70%)]"
+  ></div>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute bottom-0 left-[6%] w-[420px] h-[420px] bg-[radial-gradient(circle,rgba(29,91,184,0.18)_0%,transparent_70%)]"
+  ></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-[#1D5BB8] mb-2">
+          Panduan &amp; Artikel AC
+        </p>
+        <h2 class="font-display text-[28px] sm:text-[36px] font-bold text-[#0B2249] tracking-[-0.02em] leading-tight">
+          Tips Cuci &amp; Service AC dari Teknisi
+        </h2>
+        <p class="mt-2.5 text-[15px] sm:text-base text-slate-700 leading-relaxed">
+          Panduan praktis merawat AC agar tetap dingin, awet, dan bebas kendala
+          di rumah maupun kantor.
+        </p>
+      </div>
+
+      <a
+        href="/blog/"
+        class="inline-flex items-center gap-2 liquid-glass-light px-5 py-2.5 rounded-full text-sm font-semibold text-[#0B2249] hover:bg-white transition-all self-start md:self-auto shrink-0"
+      >
+        <Icon name="book-open" class="w-4 h-4 text-[#1D5BB8]" strokeWidth={2} />
+        <span>Lihat Semua Artikel</span>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+      {BLOG_POSTS.map((post) => {
+        const smSrc = post.coverImage.replace(".webp", "-sm.webp");
+        return (
+          <article class="liquid-glass-light rounded-3xl p-2 flex flex-col transition-all hover:shadow-[0_24px_48px_-14px_rgba(29,91,184,0.22)]">
+            <a href={`/blog/${post.slug}/`} class="flex-1 flex flex-col group">
+              <div class="aspect-[16/10] rounded-[20px] overflow-hidden mb-3.5">
+                <img
+                  src={post.coverImage}
+                  srcset={`${smSrc} 400w, ${post.coverImage} 580w`}
+                  sizes="(max-width: 768px) 92vw, 320px"
+                  alt={post.coverAlt}
+                  width="580"
+                  height="363"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+
+              <div class="px-3 pb-3 flex-1 flex flex-col">
+                <div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-[#1D5BB8] mb-2">
+                  <span class="bg-white/75 border border-white px-2.5 py-0.5 rounded-full">
+                    {post.category}
+                  </span>
+                  <span class="text-slate-600">{post.readTime}</span>
+                </div>
+
+                <h3 class="font-display text-[15px] font-bold text-[#0B2249] leading-snug group-hover:text-[#1D5BB8] transition-colors mb-2">
+                  {post.title}
+                </h3>
+
+                <p class="text-xs text-slate-600 leading-relaxed line-clamp-3 flex-1">
+                  {post.excerpt}
+                </p>
+
+                <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#1D5BB8] group-hover:gap-2 transition-all">
+                  <span>Baca Panduan</span>
+                  <Icon name="arrow-right" class="w-3.5 h-3.5" strokeWidth={2.2} />
+                </span>
+              </div>
+            </a>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

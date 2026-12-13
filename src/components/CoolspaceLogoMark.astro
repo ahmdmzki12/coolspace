@@ -1,0 +1,83 @@
+---
+export interface Props {
+  variant?: "brand" | "white";
+  class?: string;
+}
+
+const { variant = "brand", class: className = "w-7 h-7" } = Astro.props;
+const isWhite = variant === "white";
+const outlineColor = isWhite ? "#FFFFFF" : "#0B2249";
+const snowflakeColor = isWhite ? "#93C5FD" : "#1D5BB8";
+const waveLightColor = isWhite ? "#BAE6FD" : "#4E97F8";
+const waveDarkColor = isWhite ? "#60A5FA" : "#1D5BB8";
+---
+
+<svg
+  viewBox="18 8 88 84"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  class={className}
+>
+  <path
+    d="M92.5 47.5V35.5C92.5 32.8 91.1 30.3 88.8 29L63.7 14.5C61.4 13.2 58.6 13.2 56.3 14.5L31.2 29C28.9 30.3 27.5 32.8 27.5 35.5V64.5C27.5 67.2 28.9 69.7 31.2 71L56.3 85.5C58.6 86.8 61.4 86.8 63.7 85.5L88.8 71C91.1 69.7 92.5 67.2 92.5 64.5V62.5"
+    stroke={outlineColor}
+    stroke-width="4.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M34.5 42.5L60 24.5L85.5 42.5"
+    stroke={outlineColor}
+    stroke-width="3.9"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <rect
+    x="72.5"
+    y="27"
+    width="6.2"
+    height="10.5"
+    rx="1.4"
+    fill={outlineColor}
+  />
+  <path
+    d="M38.5 39.8V64.8L60 77.2L81.5 64.8"
+    stroke={outlineColor}
+    stroke-width="3.7"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M81.5 39.8V47"
+    stroke={outlineColor}
+    stroke-width="3.7"
+    stroke-linecap="round"
+  />
+  <g
+    stroke={snowflakeColor}
+    stroke-width="3.1"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <line x1="60" y1="34" x2="60" y2="68" />
+    <path d="M55 37L60 41.2L65 37" />
+    <path d="M55 65L60 60.8L65 65" />
+    <line x1="60" y1="51" x2="45.2" y2="42.5" />
+    <path d="M50.8 40L50.8 45.7L45.6 48.6" />
+    <line x1="60" y1="51" x2="45.2" y2="59.5" />
+    <path d="M45.6 53.4L50.8 56.3L50.8 62" />
+  </g>
+  <path
+    d="M64 47.8C72.5 42 80.5 44.5 87.5 46.8C93 48.6 97.5 47.6 102.5 43.2C98 49.4 92.8 51.6 86.2 49.5C79.2 47.2 71.8 45.2 64 47.8Z"
+    fill={waveLightColor}
+  />
+  <path
+    d="M63.5 52.8C73 47.4 81.5 50.4 89 52.8C94.8 54.6 99.8 53.4 104.5 49.2C100 55.6 94.5 57.8 87.5 55.5C80 53.1 72 50.6 63.5 52.8Z"
+    fill={waveDarkColor}
+  />
+  <path
+    d="M64 57.6C72.5 53.6 80 56.4 86.8 58.6C92 60.3 96.4 59.5 100.5 56C96.4 61.4 91.2 63 84.8 60.8C78.2 58.6 71.5 56.2 64 57.6Z"
+    fill={waveLightColor}
+  />
+</svg>

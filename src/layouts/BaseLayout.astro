@@ -1,0 +1,121 @@
+---
+import "@/styles/global.css";
+import { SITE_URL } from "@/data/blog";
+
+export interface Props {
+  title: string;
+  description: string;
+  keywords?: string[];
+  canonicalPath?: string;
+  ogTitle?: string;
+  ogType?: "website" | "article";
+  ogImage?: string;
+  ogImageAlt?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  noindex?: boolean;
+  preloadHero?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  keywords = [
+    "cuci ac",
+    "service ac terdekat",
+    "service ac di depok",
+    "cuci ac depok",
+    "jasa perawatan ac",
+    "isi freon ac depok",
+    "bongkar pasang ac",
+    "Coolspace AC",
+  ],
+  canonicalPath = "/",
+  ogTitle = title,
+  ogType = "website",
+  ogImage = `${SITE_URL}/images/hero-technician.webp`,
+  ogImageAlt = "Teknisi AC profesional Coolspace melayani area Depok dan sekitarnya",
+  publishedTime,
+  modifiedTime,
+  noindex = false,
+  preloadHero = false,
+  jsonLd,
+} = Astro.props;
+
+const normalizedPath =
+  canonicalPath === "/"
+    ? "/"
+    : `/${canonicalPath.replace(/^\/+|\/+$/g, "")}/`;
+const canonicalUrl = `${SITE_URL}${normalizedPath}`;
+const robotsDirective = noindex
+  ? "noindex, nofollow"
+  : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+const jsonLdItems = jsonLd
+  ? Array.isArray(jsonLd)
+    ? jsonLd
+    : [jsonLd]
+  : [];
+---
+
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords.join(", ")} />
+    <meta name="robots" content={robotsDirective} />
+    <meta name="googlebot" content={robotsDirective} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2"
+      crossorigin="anonymous"
+    />
+    {preloadHero && (
+      <link
+        rel="preload"
+        as="image"
+        href="/images/hero-technician.webp"
+        fetchpriority="high"
+      />
+    )}
+
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:site_name" content="Coolspace" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    {ogType === "article" && publishedTime && (
+      <meta property="article:published_time" content={publishedTime} />
+    )}
+    {ogType === "article" && (modifiedTime || publishedTime) && (
+      <meta
+        property="article:modified_time"
+        content={modifiedTime || publishedTime}
+      />
+    )}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {jsonLdItems.map((item) => (
+      <script type="application/ld+json" set:html={JSON.stringify(item)} />
+    ))}
+  </head>
+  <body class="antialiased bg-[#E8F1FF] text-[#0B2249]">
+    <slot />
+  </body>
+</html>

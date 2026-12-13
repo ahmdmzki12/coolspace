@@ -1,0 +1,38 @@
+---
+import CoolspaceLogoMark from "@/components/CoolspaceLogoMark.astro";
+
+export interface Props {
+  variant?: "dark-bg" | "light-bg";
+  showSubtitle?: boolean;
+  class?: string;
+}
+
+const {
+  variant = "dark-bg",
+  showSubtitle = false,
+  class: className = "",
+} = Astro.props;
+const isDarkBg = variant === "dark-bg";
+---
+
+<div class={`inline-flex items-center gap-2.5 select-none shrink-0 ${className}`}>
+  <CoolspaceLogoMark
+    variant={isDarkBg ? "white" : "brand"}
+    class="w-9 h-9 sm:w-10 sm:h-10 shrink-0"
+  />
+  <div class="flex flex-col leading-none">
+    <span class="font-display italic text-[17px] sm:text-lg font-black tracking-tight">
+      <span class={isDarkBg ? "text-white" : "text-[#0B2249]"}>COOL</span>
+      <span class={isDarkBg ? "text-[#4E97F8]" : "text-[#1D5BB8]"}>SPACE</span>
+    </span>
+    {showSubtitle && (
+      <span
+        class={`text-[8.5px] font-semibold tracking-[0.14em] uppercase mt-1 whitespace-nowrap ${
+          isDarkBg ? "text-slate-300" : "text-slate-500"
+        }`}
+      >
+        Service &amp; Perawatan AC
+      </span>
+    )}
+  </div>
+</div>

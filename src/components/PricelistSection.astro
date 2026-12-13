@@ -1,0 +1,204 @@
+---
+import Icon from "@/components/Icon.astro";
+import {
+  MATERIAL_PRICELIST,
+  PRICELIST_DISCLAIMER,
+  SERVICE_PRICELIST,
+} from "@/data/coolspace";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+---
+
+<section
+  id="pricelist"
+  class="relative py-20 sm:py-24 bg-gradient-to-b from-[#DCEBFF] via-[#E8F1FF] to-[#D6E7FF] bg-ice-grid overflow-hidden"
+>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-16 left-[5%] w-[480px] h-[480px] bg-[radial-gradient(circle,rgba(78,151,248,0.32)_0%,transparent_70%)]"
+  ></div>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -bottom-10 right-[5%] w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(29,91,184,0.25)_0%,transparent_70%)]"
+  ></div>
+
+  <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div class="max-w-xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-[#1D5BB8] mb-2">
+          Tarif Resmi
+        </p>
+        <h2 class="font-display text-[28px] sm:text-[36px] font-bold text-[#0B2249] tracking-[-0.02em] leading-tight">
+          Pricelist Transparan
+        </h2>
+        <p class="mt-2.5 text-[15px] sm:text-base text-slate-700 leading-relaxed">
+          Estimasi biaya jasa dan material standar yang dikonfirmasi sebelum
+          teknisi memulai pekerjaan.
+        </p>
+      </div>
+
+      <div
+        role="tablist"
+        aria-label="Kategori Pricelist Coolspace"
+        class="inline-flex p-1.5 rounded-full liquid-glass-light self-start md:self-auto shrink-0"
+      >
+        <button
+          type="button"
+          role="tab"
+          id="tab-jasa"
+          aria-selected="true"
+          aria-controls="panel-jasa"
+          data-cs-tab="jasa"
+          class="px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-gradient-to-r from-[#0B2249] to-[#1D5BB8] text-white shadow-sm"
+        >
+          Pricelist Jasa
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          id="tab-material"
+          aria-selected="false"
+          aria-controls="panel-material"
+          data-cs-tab="material"
+          class="px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer text-[#0B2249]/75 hover:text-[#0B2249]"
+        >
+          Material &amp; Sparepart
+        </button>
+      </div>
+    </div>
+
+    <div class="liquid-glass-light rounded-3xl overflow-hidden">
+      <div role="tabpanel" id="panel-jasa" aria-labelledby="tab-jasa">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-white/45 border-b border-white/70 text-[11px] font-bold uppercase tracking-wider text-[#1D5BB8]">
+              <th scope="col" class="hidden sm:table-cell py-4 px-6 w-14">No</th>
+              <th scope="col" class="py-4 px-4 sm:px-6">Nama Jasa</th>
+              <th scope="col" class="py-4 px-3 sm:px-6">Satuan</th>
+              <th scope="col" class="py-4 px-4 sm:px-6 text-right">Tarif</th>
+              <th scope="col" class="hidden md:table-cell py-4 px-6 text-right w-28">
+                Aksi
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/55 text-[13.5px] sm:text-sm">
+            {SERVICE_PRICELIST.map((row) => {
+              const rowWaUrl = buildWhatsAppUrl(
+                `Halo Coolspace, saya ingin memesan layanan *${row.name}* (${row.price} / ${row.unit}).`
+              );
+
+              return (
+                <tr class="hover:bg-white/50 transition-colors">
+                  <td class="hidden sm:table-cell py-4 px-6 font-medium text-[#1D5BB8]/65 tabular-nums">
+                    {String(row.no).padStart(2, "0")}
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 font-semibold text-[#0B2249]">
+                    {row.name}
+                  </td>
+                  <td class="py-4 px-3 sm:px-6 text-slate-600">{row.unit}</td>
+                  <td class="py-4 px-4 sm:px-6 text-right">
+                    <span class="inline-block bg-white/70 border border-white px-3 py-1 rounded-full font-bold text-[#0B2249] tabular-nums whitespace-nowrap shadow-2xs">
+                      {row.price}
+                    </span>
+                  </td>
+                  <td class="hidden md:table-cell py-4 px-6 text-right">
+                    <a
+                      href={rowWaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 text-xs font-bold text-[#1D5BB8] hover:text-[#0B2249] bg-white/60 hover:bg-white px-3 py-1.5 rounded-full border border-white/80 transition-all"
+                    >
+                      <span>Pesan</span>
+                      <Icon name="arrow-up-right" class="w-3.5 h-3.5" strokeWidth={2.2} />
+                    </a>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <div
+        role="tabpanel"
+        id="panel-material"
+        aria-labelledby="tab-material"
+        class="hidden"
+      >
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-white/45 border-b border-white/70 text-[11px] font-bold uppercase tracking-wider text-[#1D5BB8]">
+              <th scope="col" class="py-4 px-3 sm:px-6">Nama Barang</th>
+              <th scope="col" class="hidden sm:table-cell py-4 px-6">
+                Spesifikasi / Merk
+              </th>
+              <th scope="col" class="py-4 px-2 sm:px-6">Satuan</th>
+              <th scope="col" class="py-4 px-3 sm:px-6 text-right">
+                Estimasi Harga
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/55 text-[13px] sm:text-sm">
+            {MATERIAL_PRICELIST.map((item) => (
+              <tr class="hover:bg-white/50 transition-colors">
+                <td class="py-4 px-3 sm:px-6 font-semibold text-[#0B2249]">
+                  <span>{item.name}</span>
+                  <span class="block sm:hidden text-[11px] font-normal text-slate-500 mt-0.5">
+                    {item.spec}
+                  </span>
+                </td>
+                <td class="hidden sm:table-cell py-4 px-6 text-slate-600">
+                  {item.spec}
+                </td>
+                <td class="py-4 px-2 sm:px-6 text-slate-600 whitespace-nowrap">
+                  {item.unit}
+                </td>
+                <td class="py-4 px-3 sm:px-6 text-right">
+                  <span class="inline-block bg-white/70 border border-white px-2.5 sm:px-3 py-1 rounded-full font-bold text-[#0B2249] tabular-nums whitespace-nowrap shadow-2xs">
+                    {item.price}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white/35 border-t border-white/70 px-4 sm:px-6 py-4 flex items-start gap-2.5 text-xs text-slate-700 leading-relaxed">
+        <Icon name="info" class="w-4 h-4 text-[#1D5BB8] shrink-0 mt-0.5" strokeWidth={2} />
+        <p>{PRICELIST_DISCLAIMER}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabBtns = document.querySelectorAll<HTMLButtonElement>("[data-cs-tab]");
+  const panelJasa = document.getElementById("panel-jasa");
+  const panelMaterial = document.getElementById("panel-material");
+
+  const activeCls = [
+    "bg-gradient-to-r",
+    "from-[#0B2249]",
+    "to-[#1D5BB8]",
+    "text-white",
+    "shadow-sm",
+  ];
+  const inactiveCls = ["text-[#0B2249]/75", "hover:text-[#0B2249]"];
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.csTab;
+      const isJasa = target === "jasa";
+      panelJasa?.classList.toggle("hidden", !isJasa);
+      panelMaterial?.classList.toggle("hidden", isJasa);
+
+      tabBtns.forEach((b) => {
+        const selected = b.dataset.csTab === target;
+        b.setAttribute("aria-selected", String(selected));
+        activeCls.forEach((c) => b.classList.toggle(c, selected));
+        inactiveCls.forEach((c) => b.classList.toggle(c, !selected));
+      });
+    });
+  });
+</script>

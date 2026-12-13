@@ -1,0 +1,45 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Navbar from "@/components/Navbar.astro";
+import FooterSection from "@/components/FooterSection.astro";
+import Icon from "@/components/Icon.astro";
+---
+
+<BaseLayout
+  title="Halaman Tidak Ditemukan (404) | Coolspace"
+  description="Halaman yang Anda cari tidak tersedia atau telah dipindahkan."
+  canonicalPath="/404/"
+  noindex={true}
+>
+  <Navbar />
+  <main class="relative min-h-[75vh] flex items-center justify-center pt-28 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#DCEBFF] via-[#E8F1FF] to-[#D4E6FF] bg-ice-grid">
+    <div class="liquid-glass-light max-w-lg w-full rounded-3xl p-8 sm:p-10 text-center">
+      <p class="text-xs font-bold uppercase tracking-widest text-[#1D5BB8] mb-2">
+        Error 404
+      </p>
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-[#0B2249] tracking-tight mb-3">
+        Halaman Tidak Ditemukan
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-7">
+        Maaf, URL yang Anda tuju tidak tersedia. Silakan kembali ke beranda Coolspace
+        atau baca panduan perawatan AC di blog kami.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 bg-[#0B2249] hover:bg-[#1D5BB8] text-white text-sm font-semibold px-6 py-3 rounded-full shadow-sm transition-colors"
+        >
+          <Icon name="arrow-left" class="w-4 h-4" />
+          <span>Kembali ke Beranda</span>
+        </a>
+        <a
+          href="/blog/"
+          class="inline-flex items-center gap-2 bg-white/85 hover:bg-white border border-white text-[#0B2249] text-sm font-semibold px-6 py-3 rounded-full shadow-2xs transition-colors"
+        >
+          <span>Buka Blog AC</span>
+        </a>
+      </div>
+    </div>
+  </main>
+  <FooterSection />
+</BaseLayout>

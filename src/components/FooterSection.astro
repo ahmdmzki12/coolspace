@@ -1,0 +1,209 @@
+---
+import CoolspaceLogo from "@/components/CoolspaceLogo.astro";
+import Icon from "@/components/Icon.astro";
+import { BRAND_INFO, SERVICE_AREAS } from "@/data/coolspace";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+
+const waHref = buildWhatsAppUrl(
+  "Halo Coolspace, saya ingin menanyakan jadwal layanan servis AC di area Depok."
+);
+const secondaryWaHref = buildWhatsAppUrl(
+  "Halo Coolspace, saya ingin tanya jadwal servis AC.",
+  true
+);
+
+const PAYMENT_BADGES = [
+  { name: "QRIS", src: "/images/payments/qris.svg" },
+  { name: "BCA", src: "/images/payments/bca.svg" },
+  { name: "Mandiri", src: "/images/payments/mandiri.svg" },
+  { name: "BRI", src: "/images/payments/bri.svg" },
+  { name: "BNI", src: "/images/payments/bni.svg" },
+  { name: "GoPay", src: "/images/payments/gopay.svg" },
+  { name: "OVO", src: "/images/payments/ovo.svg" },
+  { name: "DANA", src: "/images/payments/dana.svg" },
+];
+---
+
+<footer class="relative bg-gradient-to-b from-[#091D40] to-[#06142D] text-white pt-14 sm:pt-16 overflow-hidden border-t border-white/20">
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-20 left-1/4 w-[560px] h-[300px] bg-[radial-gradient(ellipse,rgba(78,151,248,0.24)_0%,transparent_70%)]"
+  ></div>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute top-36 right-[10%] w-[440px] h-[300px] bg-[radial-gradient(ellipse,rgba(29,91,184,0.28)_0%,transparent_70%)]"
+  ></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="liquid-glass-dark-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 mb-10">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-[#93C5FD] mb-1.5">
+          {BRAND_INFO.tagline}
+        </p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+          Siap Bikin AC Anda Dingin &amp; Bersih Kembali?
+        </h2>
+      </div>
+
+      <a
+        href={waHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#E8F1FF] text-[#0B2249] font-bold text-sm px-6 py-3.5 rounded-full shadow-md transition-colors shrink-0"
+      >
+        <span>Booking via WhatsApp</span>
+        <Icon name="arrow-up-right" class="w-4 h-4" strokeWidth={2.2} />
+      </a>
+    </div>
+
+    <div class="py-6 border-b border-white/12">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-3">
+        Area Layanan Aktif — Depok &amp; Sekitarnya
+      </p>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-2.5">
+        {SERVICE_AREAS.map((area) => (
+          <span class="inline-flex items-center justify-center min-w-0 text-[11px] xl:text-[11.5px] font-medium text-center leading-snug text-slate-200 bg-white/[0.08] border border-white/18 px-2.5 py-1.5 rounded-full">
+            Service AC {area}
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <div class="py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div>
+        <CoolspaceLogo variant="dark-bg" showSubtitle class="mb-4" />
+        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+          Jasa cuci, perawatan berkala, bongkar pasang, dan perbaikan AC
+          profesional untuk rumah dan kantor.
+        </p>
+        <div class="flex items-start gap-2.5 text-sm text-slate-300">
+          <Icon name="map-pin" class="w-4 h-4 text-[#4E97F8] shrink-0 mt-1" strokeWidth={2} />
+          <span>{BRAND_INFO.address}</span>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-display text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
+          Navigasi
+        </h3>
+        <ul class="space-y-2.5 text-sm text-slate-300">
+          <li>
+            <a href="/#beranda" class="hover:text-white transition-colors">
+              Beranda
+            </a>
+          </li>
+          <li>
+            <a href="/#paket-layanan" class="hover:text-white transition-colors">
+              Paket Layanan
+            </a>
+          </li>
+          <li>
+            <a href="/#jenis-layanan" class="hover:text-white transition-colors">
+              Jenis Layanan
+            </a>
+          </li>
+          <li>
+            <a href="/#pricelist" class="hover:text-white transition-colors">
+              Pricelist Transparan
+            </a>
+          </li>
+          <li>
+            <a href="/blog/" class="hover:text-white transition-colors">
+              Blog &amp; Panduan AC
+            </a>
+          </li>
+          <li>
+            <a href="/#faq" class="hover:text-white transition-colors">
+              FAQ
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
+          Layanan Coolspace
+        </h3>
+        <ul class="space-y-2.5 text-sm text-slate-300">
+          <li>Cuci / Cleaning AC Split</li>
+          <li>Full Maintenance AC</li>
+          <li>Tambah &amp; Isi Ulang Freon</li>
+          <li>Jasa Bongkar Pasang AC</li>
+          <li>Repair &amp; Troubleshooting</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
+          Kontak Resmi
+        </h3>
+        <div class="space-y-2.5 text-sm">
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-2.5 bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 rounded-full px-3.5 py-2 text-slate-100 hover:text-white transition-colors"
+          >
+            <Icon name="phone" class="w-4 h-4 text-[#4E97F8]" strokeWidth={2} />
+            <span class="tabular-nums">{BRAND_INFO.whatsappPrimaryDisplay}</span>
+          </a>
+          <a
+            href={secondaryWaHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-2.5 bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 rounded-full px-3.5 py-2 text-slate-100 hover:text-white transition-colors"
+          >
+            <Icon name="phone" class="w-4 h-4 text-[#4E97F8]" strokeWidth={2} />
+            <span class="tabular-nums">{BRAND_INFO.whatsappSecondaryDisplay}</span>
+          </a>
+          <a
+            href={BRAND_INFO.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-2.5 bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 rounded-full px-3.5 py-2 text-slate-100 hover:text-white transition-colors"
+          >
+            <Icon name="instagram" class="w-4 h-4 text-[#4E97F8]" strokeWidth={2} />
+            <span>{BRAND_INFO.instagramHandle}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-6 pb-4 border-t border-white/12 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <p>
+        © {new Date().getFullYear()} Coolspace. Seluruh hak cipta dilindungi.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-1.5">
+        <span class="text-[11px] font-medium text-slate-400 mr-1">
+          Pembayaran:
+        </span>
+        <span class="inline-flex items-center justify-center bg-white/95 text-[#0B2249] font-extrabold text-[10.5px] px-2.5 h-6 rounded-md shadow-2xs">
+          Tunai
+        </span>
+        {PAYMENT_BADGES.map((logo) => (
+          <span class="inline-flex items-center justify-center bg-white/95 px-2 h-6 rounded-md shadow-2xs">
+            <img
+              src={logo.src}
+              alt={logo.name}
+              width="52"
+              height="16"
+              loading="lazy"
+              decoding="async"
+              class="h-3.5 w-auto object-contain"
+            />
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div
+    aria-hidden="true"
+    class="w-full select-none pointer-events-none text-center leading-[0.85] pt-3 pb-2 px-3 overflow-hidden"
+  >
+    <span class="font-display font-black uppercase tracking-[-0.04em] text-[12vw] sm:text-[13.2vw] xl:text-[12rem] bg-gradient-to-b from-white/[0.09] to-[#4E97F8]/[0.02] bg-clip-text text-transparent whitespace-nowrap block">
+      COOLSPACE
+    </span>
+  </div>
+</footer>

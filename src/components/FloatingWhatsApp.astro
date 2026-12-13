@@ -1,0 +1,21 @@
+---
+import Icon from "@/components/Icon.astro";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+
+const waHref = buildWhatsAppUrl(
+  "Halo Coolspace, saya ingin konsultasi / booking jasa cuci atau servis AC."
+);
+---
+
+<a
+  href={waHref}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat WhatsApp Coolspace"
+  class="fixed bottom-5 right-5 z-40 group inline-flex items-center gap-2.5 liquid-glass-dark text-white font-semibold text-sm px-4 py-3 rounded-full transition-all hover:scale-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#4E97F8]"
+>
+  <span class="w-7 h-7 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-xs">
+    <Icon name="message-circle" class="w-4 h-4 fill-white/15" strokeWidth={2.2} />
+  </span>
+  <span class="hidden sm:inline pr-1">Chat WhatsApp</span>
+</a>

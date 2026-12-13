@@ -1,0 +1,139 @@
+---
+import Icon from "@/components/Icon.astro";
+import { PACKAGES } from "@/data/coolspace";
+import { buildPackageBookingMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
+---
+
+<section
+  id="paket-layanan"
+  class="relative py-20 sm:py-24 bg-gradient-to-b from-[#DCEBFF] via-[#E8F1FF] to-[#E2EEFF] bg-ice-grid overflow-hidden"
+>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-24 left-1/4 w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(78,151,248,0.28)_0%,transparent_70%)]"
+  ></div>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -bottom-24 right-1/6 w-[460px] h-[460px] bg-[radial-gradient(circle,rgba(29,91,184,0.22)_0%,transparent_70%)]"
+  ></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-12 sm:mb-14">
+      <p class="text-xs font-bold uppercase tracking-widest text-[#1D5BB8] mb-2">
+        Paket Maintenance
+      </p>
+      <h2 class="font-display text-[28px] sm:text-[36px] font-bold text-[#0B2249] tracking-[-0.02em] leading-tight">
+        Paket Harga Maintenance AC
+      </h2>
+      <p class="mt-2.5 text-[15px] sm:text-base text-slate-600 leading-relaxed">
+        Pilihan paket perawatan berkala dengan harga jelas tanpa biaya
+        tersembunyi.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+      {PACKAGES.map((pkg) => {
+        const waUrl = buildWhatsAppUrl(
+          buildPackageBookingMessage(pkg.name, pkg.price)
+        );
+        const isPopular = Boolean(pkg.isPopular);
+
+        return (
+          <article
+            class={`flex flex-col rounded-3xl p-7 sm:p-8 transition-all duration-300 ${
+              isPopular
+                ? "liquid-glass-dark text-white"
+                : "liquid-glass-light text-[#0B2249] hover:shadow-[0_24px_48px_-16px_rgba(29,91,184,0.2)]"
+            }`}
+          >
+            <div class="flex items-center justify-between gap-3">
+              <h3 class="font-display text-lg font-bold tracking-tight">
+                {pkg.name}
+              </h3>
+              {isPopular ? (
+                <span class="inline-flex items-center bg-white/15 border border-white/25 text-[#BAE6FD] text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shrink-0">
+                  {pkg.highlightBadge || "Paling Populer"}
+                </span>
+              ) : (
+                <span class="inline-flex items-center bg-[#E8F1FF]/80 border border-white text-[#1D5BB8] text-[11px] font-semibold px-3 py-1 rounded-full shrink-0">
+                  {pkg.durationBadge}
+                </span>
+              )}
+            </div>
+
+            <p
+              class={`mt-2.5 text-sm leading-relaxed min-h-[42px] ${
+                isPopular ? "text-slate-200" : "text-slate-600"
+              }`}
+            >
+              {pkg.description}
+            </p>
+
+            <div
+              class={`mt-6 pb-6 border-b ${
+                isPopular ? "border-white/15" : "border-[#0B2249]/10"
+              }`}
+            >
+              <div class="flex items-baseline gap-1.5">
+                <span class="font-display text-[34px] sm:text-[36px] font-extrabold tracking-tight tabular-nums leading-none">
+                  {pkg.price}
+                </span>
+                <span
+                  class={`text-sm font-medium ${
+                    isPopular ? "text-slate-300" : "text-slate-500"
+                  }`}
+                >
+                  {pkg.unit}
+                </span>
+              </div>
+              {isPopular && (
+                <p class="mt-3 inline-flex items-center text-[11px] font-semibold text-[#BAE6FD] bg-[#4E97F8]/20 border border-[#4E97F8]/35 px-2.5 py-0.5 rounded-full">
+                  All-In Cleaning + Cek Listrik + Freon
+                </p>
+              )}
+            </div>
+
+            <ul class="mt-6 space-y-3.5 flex-1">
+              {pkg.features.map((feat) => (
+                <li class="flex items-start gap-3">
+                  <span
+                    class={`mt-0.5 w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${
+                      isPopular
+                        ? "bg-white/15 text-[#93C5FD] border border-white/20"
+                        : "bg-[#E8F1FF] text-[#1D5BB8] border border-white"
+                    }`}
+                  >
+                    <Icon name="check" class="w-3 h-3" strokeWidth={2.5} />
+                  </span>
+                  <span
+                    class={`text-sm leading-snug ${
+                      isPopular ? "text-slate-100" : "text-slate-600"
+                    }`}
+                  >
+                    {feat}
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-8">
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={`w-full inline-flex items-center justify-center gap-2 font-bold text-sm px-5 py-3.5 rounded-full transition-all ${
+                  isPopular
+                    ? "bg-white hover:bg-[#E8F1FF] text-[#0B2249] shadow-md"
+                    : "bg-[#0B2249]/6 hover:bg-[#0B2249] text-[#0B2249] hover:text-white border border-[#0B2249]/12 hover:border-[#0B2249]"
+                }`}
+              >
+                <span>Pilih Paket</span>
+                <Icon name="arrow-right" class="w-4 h-4" strokeWidth={2} />
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

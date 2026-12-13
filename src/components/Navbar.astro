@@ -1,0 +1,141 @@
+---
+import CoolspaceLogoMark from "@/components/CoolspaceLogoMark.astro";
+import Icon from "@/components/Icon.astro";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+
+const NAV_LINKS = [
+  { label: "Paket", href: "/#paket-layanan" },
+  { label: "Layanan", href: "/#jenis-layanan" },
+  { label: "Pricelist", href: "/#pricelist" },
+  { label: "Blog", href: "/blog/" },
+  { label: "FAQ", href: "/#faq" },
+];
+
+const waHref = buildWhatsAppUrl(
+  "Halo Coolspace, saya ingin konsultasi / booking layanan servis AC."
+);
+---
+
+<header class="fixed top-4 sm:top-5 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none">
+  <div class="flex flex-col items-center pointer-events-none">
+    <nav
+      id="cs-nav"
+      aria-label="Navigasi utama Coolspace"
+      class="pointer-events-auto inline-flex items-center justify-between gap-2 sm:gap-5 p-1.5 rounded-full transition-all duration-300 max-w-full liquid-glass-nav"
+    >
+      <a
+        href="/#beranda"
+        aria-label="Coolspace Beranda"
+        class="w-10 h-10 rounded-full bg-white hover:bg-[#E8F1FF] flex items-center justify-center shadow-sm transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4E97F8]"
+      >
+        <CoolspaceLogoMark variant="brand" class="w-7 h-7" />
+      </a>
+
+      <ul class="hidden md:flex items-center gap-1 lg:gap-2 px-1">
+        {NAV_LINKS.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="px-3 lg:px-3.5 py-1.5 rounded-full text-[13.5px] font-medium text-white/90 hover:text-white hover:bg-white/12 transition-colors whitespace-nowrap"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a
+          href={waHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center bg-white hover:bg-[#E8F1FF] text-[#0B2249] font-semibold text-xs sm:text-[13.5px] px-4 sm:px-5 h-10 rounded-full shadow-sm transition-colors whitespace-nowrap shrink-0"
+        >
+          Booking WA
+        </a>
+
+        <button
+          id="cs-mobile-toggle"
+          type="button"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/20 transition-colors shrink-0 cursor-pointer"
+        >
+          <span id="cs-icon-menu">
+            <Icon name="menu" class="w-4 h-4" strokeWidth={2.2} />
+          </span>
+          <span id="cs-icon-close" class="hidden">
+            <Icon name="x" class="w-4 h-4" strokeWidth={2.2} />
+          </span>
+        </button>
+      </div>
+    </nav>
+
+    <div
+      id="cs-mobile-drawer"
+      class="hidden md:hidden pointer-events-auto w-full max-w-xs mt-2.5 rounded-3xl liquid-glass-nav-scrolled p-2.5"
+    >
+      <ul class="flex flex-col gap-0.5">
+        {NAV_LINKS.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="cs-mobile-link block px-4 py-2.5 rounded-2xl text-sm font-medium text-white/90 hover:bg-white/15 hover:text-white text-center transition-colors"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</header>
+
+<script>
+  const nav = document.getElementById("cs-nav");
+  const toggleBtn = document.getElementById("cs-mobile-toggle");
+  const drawer = document.getElementById("cs-mobile-drawer");
+  const iconMenu = document.getElementById("cs-icon-menu");
+  const iconClose = document.getElementById("cs-icon-close");
+
+  let lastScrolled = false;
+  let ticking = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const scrolled = window.scrollY > 24;
+        if (scrolled !== lastScrolled) {
+          lastScrolled = scrolled;
+          nav?.classList.toggle("liquid-glass-nav-scrolled", scrolled);
+          nav?.classList.toggle("liquid-glass-nav", !scrolled);
+        }
+        ticking = false;
+      });
+    },
+    { passive: true }
+  );
+
+  const setMenuOpen = (open: boolean) => {
+    if (!drawer || !toggleBtn || !iconMenu || !iconClose) return;
+    drawer.classList.toggle("hidden", !open);
+    toggleBtn.setAttribute("aria-expanded", String(open));
+    toggleBtn.setAttribute(
+      "aria-label",
+      open ? "Tutup menu navigasi" : "Buka menu navigasi"
+    );
+    iconMenu.classList.toggle("hidden", open);
+    iconClose.classList.toggle("hidden", !open);
+  };
+
+  toggleBtn?.addEventListener("click", () => {
+    const isOpen = toggleBtn.getAttribute("aria-expanded") === "true";
+    setMenuOpen(!isOpen);
+  });
+
+  document.querySelectorAll(".cs-mobile-link").forEach((el) => {
+    el.addEventListener("click", () => setMenuOpen(false));
+  });
+</script>

@@ -1,0 +1,402 @@
+---
+import Icon from "@/components/Icon.astro";
+
+const SERVICE_OPTIONS = [
+  { label: "Cuci AC", hint: "Rp 80.000 / unit" },
+  { label: "Paket Full Maintenance", hint: "Rp 350.000 / unit" },
+  { label: "Isi/Tambah Freon", hint: "Mulai Rp 275.000" },
+  { label: "Bongkar Pasang", hint: "Jasa pasang & bongkar" },
+];
+
+const UNIT_OPTIONS = [
+  { label: "1 Unit", hint: "Rumah / Kamar" },
+  { label: "2 Unit", hint: "Lebih praktis" },
+  { label: "3+ Unit (Hemat)", hint: "Rumah / Kantor" },
+];
+---
+
+<section
+  id="beranda"
+  class="relative min-h-[640px] lg:min-h-[700px] flex items-center pt-28 pb-16 sm:pt-32 sm:pb-24 bg-[#0B2249]"
+>
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <img
+      src="/images/hero-technician.webp"
+      alt="Teknisi AC Indonesia profesional Coolspace memeriksa unit AC split"
+      width="1080"
+      height="600"
+      fetchpriority="high"
+      decoding="async"
+      class="w-full h-full object-cover object-[72%_center] sm:object-center"
+    />
+    <div
+      aria-hidden="true"
+      class="absolute inset-0"
+      style="background: linear-gradient(90deg, rgba(11, 34, 73, 0.95) 0%, rgba(11, 34, 73, 0.85) 44%, rgba(29, 91, 184, 0.44) 74%, rgba(11, 34, 73, 0.18) 100%)"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(78,151,248,0.3),transparent_55%)]"
+    ></div>
+  </div>
+
+  <div class="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 border border-white/25 shadow-[inset_0_1px_1px_rgba(255,255,255,0.45)] text-white/95 text-xs font-medium mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#4E97F8]"></span>
+        <span class="font-semibold text-[#BAE6FD]">Depok &amp; Sekitarnya</span>
+        <span class="text-white/35">•</span>
+        <span>Siap Panggil Hari Ini</span>
+      </div>
+
+      <h1 class="font-display text-[34px] sm:text-[48px] lg:text-[56px] font-extrabold text-white leading-[1.08] tracking-[-0.03em] mb-5">
+        AC Bersih, Udara Sejuk,{" "}
+        <span class="bg-gradient-to-r from-[#BAE6FD] via-[#60A5FA] to-[#4E97F8] bg-clip-text text-transparent">
+          Hidup Lebih Nyaman
+        </span>
+      </h1>
+
+      <p class="text-[15px] sm:text-[17px] text-slate-200 leading-relaxed max-w-xl mb-9 font-normal">
+        Solusi perawatan, cuci AC, dan maintenance profesional untuk rumah,
+        apartemen, dan kantor dengan tarif transparan sejak awal.
+      </p>
+    </div>
+
+    <!-- Interactive Liquid Glass Command Dock -->
+    <form
+      id="cs-booking-dock"
+      aria-label="Form Pemesanan Cepat Coolspace"
+      class="relative z-30 w-full max-w-4xl liquid-glass-hero-dock rounded-[24px] lg:rounded-full p-2 sm:p-2.5"
+    >
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.95fr_1.3fr_auto] items-stretch divide-y sm:divide-y-0 lg:divide-x divide-[#0B2249]/10">
+        <!-- Dropdown 1: Pilih Layanan -->
+        <div class="relative px-3 sm:px-4 py-2">
+          <button
+            id="cs-service-trigger"
+            type="button"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            class="w-full flex items-center gap-3 text-left cursor-pointer group focus:outline-none"
+          >
+            <div class="w-9 h-9 rounded-full bg-white/85 border border-white text-[#1D5BB8] flex items-center justify-center shrink-0 shadow-2xs group-hover:bg-white transition-colors">
+              <Icon name="wrench" class="w-4 h-4" strokeWidth={2} />
+            </div>
+            <div class="min-w-0 flex-1">
+              <span class="block text-[11px] font-semibold text-slate-600">
+                Pilih Layanan
+              </span>
+              <div class="flex items-center justify-between gap-2">
+                <span
+                  id="cs-service-value"
+                  class="text-sm font-bold text-[#0B2249] truncate"
+                >
+                  Cuci AC
+                </span>
+                <span
+                  id="cs-service-chevron"
+                  class="text-[#1D5BB8] shrink-0 transition-transform duration-200"
+                >
+                  <Icon name="chevron-down" class="w-4 h-4" strokeWidth={2.2} />
+                </span>
+              </div>
+            </div>
+          </button>
+
+          <div
+            id="cs-service-menu"
+            role="listbox"
+            aria-label="Pilih Layanan"
+            class="hidden absolute left-0 right-0 sm:left-2 sm:w-72 top-[calc(100%+12px)] z-50 liquid-glass-popover rounded-2xl p-1.5"
+          >
+            {SERVICE_OPTIONS.map((opt, idx) => (
+              <button
+                type="button"
+                role="option"
+                aria-selected={idx === 0 ? "true" : "false"}
+                data-cs-option="service"
+                data-value={opt.label}
+                class={`w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-left transition-colors cursor-pointer ${
+                  idx === 0
+                    ? "bg-[#0B2249] text-white shadow-xs"
+                    : "text-[#0B2249] hover:bg-white/80"
+                }`}
+              >
+                <div>
+                  <p class="text-sm font-semibold leading-tight">{opt.label}</p>
+                  <p
+                    class={`text-[11px] mt-0.5 ${
+                      idx === 0 ? "text-[#BAE6FD]" : "text-slate-500"
+                    }`}
+                  >
+                    {opt.hint}
+                  </p>
+                </div>
+                <span
+                  class={`text-[#4E97F8] shrink-0 ${idx === 0 ? "" : "hidden"}`}
+                  data-cs-check
+                >
+                  <Icon name="check" class="w-4 h-4" strokeWidth={2.4} />
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Dropdown 2: Jumlah Unit -->
+        <div class="relative px-3 sm:px-4 py-2">
+          <button
+            id="cs-units-trigger"
+            type="button"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            class="w-full flex items-center gap-3 text-left cursor-pointer group focus:outline-none"
+          >
+            <div class="w-9 h-9 rounded-full bg-white/85 border border-white text-[#1D5BB8] flex items-center justify-center shrink-0 shadow-2xs group-hover:bg-white transition-colors">
+              <Icon name="layers" class="w-4 h-4" strokeWidth={2} />
+            </div>
+            <div class="min-w-0 flex-1">
+              <span class="block text-[11px] font-semibold text-slate-600">
+                Jumlah Unit
+              </span>
+              <div class="flex items-center justify-between gap-2">
+                <span
+                  id="cs-units-value"
+                  class="text-sm font-bold text-[#0B2249] truncate"
+                >
+                  1 Unit
+                </span>
+                <span
+                  id="cs-units-chevron"
+                  class="text-[#1D5BB8] shrink-0 transition-transform duration-200"
+                >
+                  <Icon name="chevron-down" class="w-4 h-4" strokeWidth={2.2} />
+                </span>
+              </div>
+            </div>
+          </button>
+
+          <div
+            id="cs-units-menu"
+            role="listbox"
+            aria-label="Jumlah Unit"
+            class="hidden absolute left-0 right-0 sm:left-2 sm:w-64 top-[calc(100%+12px)] z-50 liquid-glass-popover rounded-2xl p-1.5"
+          >
+            {UNIT_OPTIONS.map((opt, idx) => (
+              <button
+                type="button"
+                role="option"
+                aria-selected={idx === 0 ? "true" : "false"}
+                data-cs-option="units"
+                data-value={opt.label}
+                class={`w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-left transition-colors cursor-pointer ${
+                  idx === 0
+                    ? "bg-[#0B2249] text-white shadow-xs"
+                    : "text-[#0B2249] hover:bg-white/80"
+                }`}
+              >
+                <div>
+                  <p class="text-sm font-semibold leading-tight">{opt.label}</p>
+                  <p
+                    class={`text-[11px] mt-0.5 ${
+                      idx === 0 ? "text-[#BAE6FD]" : "text-slate-500"
+                    }`}
+                  >
+                    {opt.hint}
+                  </p>
+                </div>
+                <span
+                  class={`text-[#4E97F8] shrink-0 ${idx === 0 ? "" : "hidden"}`}
+                  data-cs-check
+                >
+                  <Icon name="check" class="w-4 h-4" strokeWidth={2.4} />
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Input 3: Lokasi/Kecamatan -->
+        <div class="flex items-center gap-3 px-3 sm:px-4 py-2 sm:col-span-2 lg:col-span-1">
+          <div class="w-9 h-9 rounded-full bg-white/85 border border-white text-[#1D5BB8] flex items-center justify-center shrink-0 shadow-2xs">
+            <Icon name="map-pin" class="w-4 h-4" strokeWidth={2} />
+          </div>
+          <div class="min-w-0 flex-1">
+            <label
+              for="quick-location"
+              class="block text-[11px] font-semibold text-slate-600"
+            >
+              Lokasi / Kecamatan
+            </label>
+            <input
+              id="quick-location"
+              type="text"
+              placeholder="Tulis lokasi Anda di sini..."
+              class="w-full bg-transparent text-sm font-semibold text-[#0B2249] placeholder:text-[#0B2249]/45 placeholder:font-medium focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="p-1 sm:col-span-2 lg:col-span-1 lg:pl-2 flex">
+          <button
+            type="submit"
+            class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#0B2249] to-[#1D5BB8] hover:from-[#1D5BB8] hover:to-[#4E97F8] text-white font-bold text-sm px-6 py-3.5 rounded-2xl lg:rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_8px_20px_rgba(11,34,73,0.28)] transition-all cursor-pointer whitespace-nowrap"
+          >
+            <span>Pesan Sekarang</span>
+            <Icon name="arrow-right" class="w-4 h-4" strokeWidth={2.2} />
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Custom Frosted Reassurance Pills -->
+    <div class="mt-5 flex flex-wrap items-center gap-2.5 text-xs text-slate-100">
+      <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.1] border border-white/18">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" class="w-4 h-4 shrink-0">
+          <path
+            d="M10 1.8L12.3 3.2L15 3.1L16.2 5.5L18.5 7L17.8 9.7L18.5 12.4L16.2 13.9L15 16.3L12.3 16.2L10 17.6L7.7 16.2L5 16.3L3.8 13.9L1.5 12.4L2.2 9.7L1.5 7L3.8 5.5L5 3.1L7.7 3.2L10 1.8Z"
+            fill="#1D5BB8"
+            stroke="#93C5FD"
+            stroke-width="1.2"
+          />
+          <path
+            d="M6.8 9.9L8.9 12L13.4 7.5"
+            stroke="#FFFFFF"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>Bergaransi pengerjaan</span>
+      </span>
+
+      <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.1] border border-white/18">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" class="w-4 h-4 shrink-0">
+          <rect
+            x="2.2"
+            y="3.5"
+            width="15.6"
+            height="13"
+            rx="3.2"
+            fill="#1D5BB8"
+            stroke="#93C5FD"
+            stroke-width="1.2"
+          />
+          <text
+            x="10"
+            y="12.6"
+            text-anchor="middle"
+            fill="#FFFFFF"
+            font-size="7.4"
+            font-weight="800"
+            font-family="system-ui, sans-serif"
+          >
+            Rp
+          </text>
+        </svg>
+        <span>Konfirmasi biaya sebelum dikerjakan</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<script>
+  const dock = document.getElementById("cs-booking-dock") as HTMLFormElement | null;
+  const locationInput = document.getElementById("quick-location") as HTMLInputElement | null;
+
+  const menus = {
+    service: {
+      trigger: document.getElementById("cs-service-trigger"),
+      menu: document.getElementById("cs-service-menu"),
+      valueEl: document.getElementById("cs-service-value"),
+      chevron: document.getElementById("cs-service-chevron"),
+      value: "Cuci AC",
+    },
+    units: {
+      trigger: document.getElementById("cs-units-trigger"),
+      menu: document.getElementById("cs-units-menu"),
+      valueEl: document.getElementById("cs-units-value"),
+      chevron: document.getElementById("cs-units-chevron"),
+      value: "1 Unit",
+    },
+  };
+
+  const closeAllMenus = () => {
+    (Object.keys(menus) as Array<keyof typeof menus>).forEach((k) => {
+      const m = menus[k];
+      m.menu?.classList.add("hidden");
+      m.trigger?.setAttribute("aria-expanded", "false");
+      m.chevron?.classList.remove("rotate-180");
+    });
+  };
+
+  (Object.keys(menus) as Array<keyof typeof menus>).forEach((key) => {
+    const m = menus[key];
+    m.trigger?.addEventListener("click", () => {
+      const isOpen = m.trigger?.getAttribute("aria-expanded") === "true";
+      closeAllMenus();
+      if (!isOpen) {
+        m.menu?.classList.remove("hidden");
+        m.trigger?.setAttribute("aria-expanded", "true");
+        m.chevron?.classList.add("rotate-180");
+      }
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>("[data-cs-option]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const group = btn.dataset.csOption as keyof typeof menus;
+      const val = btn.dataset.value || "";
+      const m = menus[group];
+      if (!m) return;
+      m.value = val;
+      if (m.valueEl) m.valueEl.textContent = val;
+
+      document
+        .querySelectorAll<HTMLButtonElement>(`[data-cs-option="${group}"]`)
+        .forEach((opt) => {
+          const active = opt.dataset.value === val;
+          opt.setAttribute("aria-selected", String(active));
+          opt.classList.toggle("bg-[#0B2249]", active);
+          opt.classList.toggle("text-white", active);
+          opt.classList.toggle("shadow-xs", active);
+          opt.classList.toggle("text-[#0B2249]", !active);
+          opt.classList.toggle("hover:bg-white/80", !active);
+          const hint = opt.querySelector("p:nth-child(2)");
+          hint?.classList.toggle("text-[#BAE6FD]", active);
+          hint?.classList.toggle("text-slate-500", !active);
+          opt.querySelector("[data-cs-check]")?.classList.toggle("hidden", !active);
+        });
+
+      closeAllMenus();
+    });
+  });
+
+  locationInput?.addEventListener("focus", closeAllMenus);
+
+  document.addEventListener("mousedown", (ev) => {
+    if (dock && !dock.contains(ev.target as Node)) closeAllMenus();
+  });
+
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape") closeAllMenus();
+  });
+
+  dock?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const loc = (locationInput?.value || "").trim() || "Depok & sekitarnya";
+    const msg = [
+      "Halo Coolspace, saya ingin booking layanan AC:",
+      `- Layanan: ${menus.service.value}`,
+      `- Jumlah Unit: ${menus.units.value}`,
+      `- Lokasi / Kecamatan: ${loc}`,
+      "",
+      "Mohon info jadwal teknisi yang tersedia hari ini/terdekat. Terima kasih!",
+    ].join("\n");
+    window.open(
+      `https://wa.me/628985044167?text=${encodeURIComponent(msg)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  });
+</script>

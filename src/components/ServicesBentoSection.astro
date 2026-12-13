@@ -1,0 +1,88 @@
+---
+import Icon from "@/components/Icon.astro";
+import { SERVICE_CATEGORIES } from "@/data/coolspace";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+---
+
+<section
+  id="jenis-layanan"
+  class="relative py-20 sm:py-24 bg-gradient-to-b from-[#E2EEFF] via-[#F2F7FF] to-[#DCEBFF] overflow-hidden"
+>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute top-0 right-0 w-[440px] h-[440px] bg-[radial-gradient(circle,rgba(78,151,248,0.22)_0%,transparent_70%)]"
+  ></div>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute bottom-0 left-0 w-[420px] h-[420px] bg-[radial-gradient(circle,rgba(29,91,184,0.18)_0%,transparent_70%)]"
+  ></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-12">
+      <p class="text-xs font-bold uppercase tracking-widest text-[#1D5BB8] mb-2">
+        Kategori Layanan
+      </p>
+      <h2 class="font-display text-[28px] sm:text-[36px] font-bold text-[#0B2249] tracking-[-0.02em] leading-tight">
+        Layanan Lengkap Coolspace
+      </h2>
+      <p class="mt-2.5 text-[15px] sm:text-base text-slate-600 leading-relaxed">
+        Penanganan menyeluruh mulai dari cuci rutin hingga perbaikan unit
+        bermasalah oleh teknisi berpengalaman.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {SERVICE_CATEGORIES.map((category) => {
+        const waHref = buildWhatsAppUrl(
+          `Halo Coolspace, saya ingin menanyakan jadwal layanan *${category.title}*.`
+        );
+        const smSrc = category.image.replace(".webp", "-sm.webp");
+
+        return (
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group liquid-glass-light p-2 rounded-[26px] transition-all hover:shadow-[0_24px_48px_-14px_rgba(29,91,184,0.24)] block focus:outline-none focus-visible:ring-4 focus-visible:ring-[#4E97F8]"
+          >
+            <div class="relative aspect-[16/10] rounded-[20px] overflow-hidden">
+              <img
+                src={category.image}
+                srcset={`${smSrc} 400w, ${category.image} 580w`}
+                sizes="(max-width: 768px) 92vw, 580px"
+                alt={category.imageAlt}
+                width="580"
+                height="363"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+
+              <div
+                aria-hidden="true"
+                class="absolute inset-0"
+                style="background: linear-gradient(to top, rgba(11, 34, 73, 0.92) 0%, rgba(11, 34, 73, 0.36) 46%, transparent 78%)"
+              ></div>
+
+              <div class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/20 border border-white/35 text-white flex items-center justify-center group-hover:bg-white group-hover:text-[#0B2249] transition-all shadow-sm">
+                <Icon name="arrow-up-right" class="w-4 h-4" strokeWidth={2.2} />
+              </div>
+
+              <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex flex-col items-start">
+                <div class="w-9 h-9 rounded-full bg-[#1D5BB8] border border-white/70 text-white flex items-center justify-center mb-3 shadow-sm">
+                  <Icon name={category.iconName} class="w-4 h-4" strokeWidth={2} />
+                </div>
+                <h3 class="font-display text-lg sm:text-xl font-bold text-white tracking-tight">
+                  {category.title}
+                </h3>
+                <p class="mt-1 text-sm text-slate-200 max-w-md leading-relaxed">
+                  {category.description}
+                </p>
+              </div>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</section>

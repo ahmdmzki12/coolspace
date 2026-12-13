@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: italic;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/plus-jakarta-sans-latin-wght-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2");
+}
+
+:root {
+  --color-navy-900: #0B2249;
+  --color-blue-700: #1D5BB8;
+  --color-blue-500: #4E97F8;
+  --color-blue-100: #E8F1FF;
+  --color-neutral-50: #E8F1FF;
+  --color-slate-600: #475569;
+}
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-navy-900: #0B2249;
+  --color-blue-700: #1D5BB8;
+  --color-blue-500: #4E97F8;
+  --color-blue-100: #E8F1FF;
+  --color-slate-600: #475569;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 104px;
+}
+
+body {
+  background-color: #E8F1FF;
+  color: #0B2249;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle SaaS Engineering Grid Overlay */
+.bg-ice-grid {
+  background-image:
+    linear-gradient(to right, rgba(29, 91, 184, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 91, 184, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Specular Frosted Glass Cards */
+.liquid-glass-light {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(244, 248, 255, 0.64) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    inset 0 -1px 1px rgba(29, 91, 184, 0.07),
+    0 18px 38px -16px rgba(11, 34, 73, 0.14);
+}
+
+.liquid-glass-dark {
+  background: linear-gradient(
+    145deg,
+    rgba(11, 34, 73, 0.94) 0%,
+    rgba(29, 91, 184, 0.86) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+    inset 0 -1px 2px rgba(78, 151, 248, 0.24),
+    0 22px 48px -12px rgba(11, 34, 73, 0.36);
+}
+
+.liquid-glass-dark-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.3),
+    0 12px 26px -10px rgba(4, 15, 36, 0.32);
+}
+
+/* Live Backdrop-Blur on Floating Overlays */
+.liquid-glass-hero-dock {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.78) 100%
+  );
+  backdrop-filter: blur(8px) saturate(150%);
+  -webkit-backdrop-filter: blur(8px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    0 20px 44px -14px rgba(11, 34, 73, 0.28);
+}
+
+.liquid-glass-popover {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(232, 241, 255, 0.94) 100%
+  );
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 1),
+    0 24px 48px -12px rgba(11, 34, 73, 0.28);
+}
+
+.liquid-glass-nav {
+  background: linear-gradient(
+    135deg,
+    rgba(11, 34, 73, 0.78) 0%,
+    rgba(29, 91, 184, 0.6) 100%
+  );
+  backdrop-filter: blur(8px) saturate(150%);
+  -webkit-backdrop-filter: blur(8px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.48),
+    0 16px 36px -10px rgba(11, 34, 73, 0.34);
+}
+
+.liquid-glass-nav-scrolled {
+  background: linear-gradient(
+    135deg,
+    rgba(11, 34, 73, 0.9) 0%,
+    rgba(29, 91, 184, 0.74) 100%
+  );
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.42),
+    0 18px 40px -10px rgba(11, 34, 73, 0.42);
+}
+
+@media (max-width: 767px) {
+  .liquid-glass-hero-dock,
+  .liquid-glass-nav,
+  .liquid-glass-nav-scrolled {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Defer layout & paint for off-screen landing sections without affecting anchor scroll or CLS */
+main > section:not(:first-child),
+body > footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}

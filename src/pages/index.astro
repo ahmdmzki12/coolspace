@@ -1,0 +1,109 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Navbar from "@/components/Navbar.astro";
+import HeroSection from "@/components/HeroSection.astro";
+import PackagesSection from "@/components/PackagesSection.astro";
+import ServicesBentoSection from "@/components/ServicesBentoSection.astro";
+import PricelistSection from "@/components/PricelistSection.astro";
+import ValueAndProcessSection from "@/components/ValueAndProcessSection.astro";
+import PaymentAndFaqSection from "@/components/PaymentAndFaqSection.astro";
+import BlogPreviewSection from "@/components/BlogPreviewSection.astro";
+import FooterSection from "@/components/FooterSection.astro";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp.astro";
+import { SITE_URL } from "@/data/blog";
+import { BRAND_INFO, FAQ_ITEMS, SERVICE_AREAS } from "@/data/coolspace";
+
+const areaLabelMap: Record<string, string> = {
+  "Pondok Labu": "Pondok Labu, Jakarta Selatan",
+  Cirendeu: "Cirendeu, Tangerang Selatan",
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  name: BRAND_INFO.name,
+  alternateName: ["Coolspace AC", "Coolspace Depok"],
+  url: `${SITE_URL}/`,
+  inLanguage: "id-ID",
+};
+
+const businessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HVACBusiness",
+  "@id": `${SITE_URL}/#business`,
+  name: BRAND_INFO.name,
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/images/coolspace-logo.png`,
+  image: [`${SITE_URL}/images/hero-technician.webp`],
+  slogan: BRAND_INFO.tagline,
+  description:
+    "Jasa cuci AC, perawatan (maintenance), bongkar pasang, pengisian freon, dan perbaikan AC profesional di area Depok & sekitarnya.",
+  telephone: "+628985044167",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Jl. Telaga Golf belakang",
+    addressLocality: "Depok",
+    addressRegion: "Jawa Barat",
+    addressCountry: "ID",
+  },
+  areaServed: SERVICE_AREAS.map((area) => ({
+    "@type": "AdministrativeArea",
+    name: areaLabelMap[area] || `${area}, Depok`,
+  })),
+  priceRange: "Rp 80.000 - Rp 485.000",
+  sameAs: [BRAND_INFO.instagramUrl],
+  openingHours: "Mo-Su 08:00-20:00",
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
+      ],
+      opens: "08:00",
+      closes: "20:00",
+    },
+  ],
+};
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ_ITEMS.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="Coolspace — Jasa Cuci, Maintenance & Service AC Profesional Depok"
+  description="Layanan cuci AC, perawatan berkala (maintenance), isi/tambah freon, dan bongkar pasang AC di Depok & sekitarnya dengan harga transparan mulai Rp 80.000."
+  ogTitle="Coolspace — Keep It Cool, Live Better"
+  canonicalPath="/"
+  preloadHero={true}
+  jsonLd={[websiteJsonLd, businessJsonLd, faqJsonLd]}
+>
+  <Navbar />
+  <main>
+    <HeroSection />
+    <PackagesSection />
+    <ServicesBentoSection />
+    <PricelistSection />
+    <ValueAndProcessSection />
+    <PaymentAndFaqSection />
+    <BlogPreviewSection />
+  </main>
+  <FooterSection />
+  <FloatingWhatsApp />
+</BaseLayout>
