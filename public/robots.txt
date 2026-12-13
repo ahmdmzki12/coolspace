@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://coolspace.id/sitemap.xml
+Sitemap: https://coolspace.my.id/sitemap.xml

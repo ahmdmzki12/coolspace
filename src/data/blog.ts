@@ -22,7 +22,7 @@ export interface BlogPost {
 export const SITE_URL = (
   import.meta.env.PUBLIC_SITE_URL ||
   process.env.SITE_URL ||
-  "https://coolspace.id"
+  "https://coolspace.my.id"
 ).replace(/\/+$/, "");
 
 export const BLOG_POSTS: BlogPost[] = [

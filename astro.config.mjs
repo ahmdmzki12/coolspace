@@ -2,7 +2,7 @@ import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  site: "https://coolspace.id",
+  site: "https://coolspace.my.id",
   output: "static",
   trailingSlash: "always",
   build: {

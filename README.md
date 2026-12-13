@@ -23,4 +23,4 @@ npm run start     # Jalankan static server produksi lokal di http://localhost:30
 1. Hubungkan repository ini di Vercel (**Add New → Project**).
 2. Vercel otomatis membaca `vercel.json` (`framework: "astro"`, `buildCommand: "npm run build"`, `outputDirectory: "dist"`).
 3. Pastikan Node.js Version di Project Settings minimal `22.x` / `24.x` (`>=22.23.4`).
-4. Opsional: atur environment variable `PUBLIC_SITE_URL` bila memakai domain kustom selain `https://coolspace.id`.
+4. Opsional: atur environment variable `PUBLIC_SITE_URL` bila memakai domain kustom selain `https://coolspace.my.id`.
